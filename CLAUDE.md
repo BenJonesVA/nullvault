@@ -16,7 +16,8 @@ npm run dev
 npm start
 
 # Docker (recommended deployment)
-docker compose up -d --build   # Build and start
+docker compose up -d            # Pull the published image and start
+docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build   # Build this checkout and start
 docker compose logs -f          # Follow logs
 ```
 

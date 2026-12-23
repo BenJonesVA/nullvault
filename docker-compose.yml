@@ -1,6 +1,6 @@
 services:
   app:
-    build: .
+    image: ghcr.io/benjonesva/nullvault:${NULLVAULT_TAG:-latest}
     restart: unless-stopped
     ports:
       - "${PORT:-3000}:3000"

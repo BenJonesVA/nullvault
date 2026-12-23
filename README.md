@@ -82,6 +82,12 @@ openssl rand -hex 32
 docker compose up -d
 ```
 
+This pulls the prebuilt image `ghcr.io/benjonesva/nullvault` (amd64 and arm64). `latest` follows `main`, and each build is also tagged `sha-<short commit>`; set `NULLVAULT_TAG` in `.env` to pin a version. To build from the checkout instead:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+```
+
 The app listens on port `3000`. Put Nginx, Caddy, or a Cloudflare Tunnel in front.
 
 Visit `https://your-domain.com` to create your first honeypot link from the web UI.
@@ -239,9 +245,10 @@ Set `TRUST_PROXY=1`. NullVault reads the real IP from `CF-Connecting-IP` automat
 ## Updating
 
 ```bash
-git pull
-docker compose up -d --build
+docker compose pull && docker compose up -d
 ```
+
+Run `git pull` as well when a release changes `docker-compose.yml`.
 
 The database schema migrates automatically on startup — no manual steps needed.
 
